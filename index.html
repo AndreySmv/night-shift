@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101619">
+  <title>Монтажная ночной смены</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="timeline.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> АРХИВ НОЧНОЙ СМЕНЫ <span class="muted">/ 01</span></div>
+        <h1>Монтажная<br>ночной смены<span>.</span></h1>
+      </div>
+      <div class="file"><b>ДЕЛО 01 / ПОСЛЕДНИЙ ПОЕЗД</b><span>«Северная» · 02:17 · Камера 04</span></div>
+    </header>
+
+    <div class="desk">
+      <section class="workbench" aria-label="Монтажный стол">
+        <div class="monitor" id="monitor">
+          <canvas id="scene" width="960" height="400" aria-label="Запись с камеры на платформе станции Северная"></canvas>
+          <div class="camera"><span id="camera-mode">МОНТАЖ</span><span id="frame">00:00.0</span></div>
+          <button id="hotspot" type="button" hidden>◎ Осмотреть след</button>
+        </div>
+        <div class="transport">
+          <div class="controls">
+            <button type="button" id="rewind" aria-label="Вернуться в начало" title="В начало">↶</button>
+            <button type="button" id="play" class="primary">▶ Смотреть</button>
+            <button type="button" id="audio" aria-pressed="false">Звук: выкл.</button>
+          </div>
+          <div class="controls" role="group" aria-label="Версия записи">
+            <button type="button" id="edit" aria-pressed="true">Монтаж</button>
+            <button type="button" id="original" aria-pressed="false">Исходник</button>
+          </div>
+        </div>
+        <section class="editor" aria-label="Монтажные дорожки">
+          <div class="editor-head">
+            <div><h2>Монтажные дорожки</h2><p id="editor-guide">Выбери дорожку-донор, затем потяни правый край другой.</p></div>
+            <div class="quota">БЮДЖЕТ <strong>30,0 с</strong></div>
+          </div>
+          <div class="scrub-row">
+            <label for="scrub">КАДР</label>
+            <div><input id="scrub" aria-label="Время записи" type="range" min="0" max="30" step="0.1" value="0">
+              <div class="ruler" aria-hidden="true"><span>00</span><span>05</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div>
+            </div>
+          </div>
+          <div class="tracks" id="tracks"></div>
+          <div class="editor-foot"><span>Шаг 0,5 с · либо используй кнопки «−» и «+»</span><button type="button" id="reset">Сбросить монтаж</button></div>
+        </section>
+      </section>
+
+      <aside class="ledger" aria-label="Журнал дела">
+        <div class="eyebrow">ПРОТОКОЛ / 001</div>
+        <h2>Последний поезд</h2>
+        <p class="brief">Курьер бежит к последнему вагону. В исходнике он опаздывает и срывается у края платформы. Сделай так, чтобы он успел в вагон.</p>
+        <div class="case-item" id="rescue-card"><span>01</span><div><h3>Изменить исход</h3><p id="rescue-state">Курьер должен войти в вагон.</p></div></div>
+        <div class="case-item" id="clue-card"><span>02</span><div><h3>Найти улику</h3><p id="clue-state">Станет доступно после спасения.</p></div></div>
+        <div class="feedback" aria-live="polite"><div class="eyebrow">ЗАМЕТКА МОНТАЖЁРА</div><p id="feedback">Начни с исходника или сразу попробуй продлить открытие дверей за счёт света.</p></div>
+        <button class="hint" type="button" id="hint">Показать подсказку</button>
+        <div class="keys">Пробел — просмотр · ← / → — кадр</div>
+      </aside>
+    </div>
+    <footer><span>МОНТАЖНАЯ НОЧНОЙ СМЕНЫ</span><span>ИГРАЕМОЕ ДЕЛО 01 · 30 СЕКУНД</span></footer>
+  </main>
+</body>
+</html>
